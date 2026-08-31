@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Bối Cảnh và Vấn Đề Nghiên Cứu
+## 1. Bối Cảnh và Vấn Đề Nghiên Cứu (Introduction)
 
 ### 1.1. Tại sao WSN cần thuật toán phân cụm?
 
