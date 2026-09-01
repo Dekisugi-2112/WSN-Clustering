@@ -351,3 +351,45 @@ Nếu một CH không nhận được ACK từ next-hop → next-hop đã hỏng
 - **[22]** Baronti, P. et al. *Wireless sensor networks: a survey on the state of the art and the 802.15.4 and ZigBee standards.* Comput. Commun., 30: 1655–1695, 2007.
 - **[23]** Lee, J.J. et al. *Aging analysis in large-scale wireless sensor networks.* Ad Hoc Netw., 6(7): 1117–1133, 2008.
 - **[25]** Banerjee, I. et al. *Effective fault detection and routing scheme for wireless sensor networks.* Comput. Electr. Eng., 2013. DOI: 10.1016/j.compeleceng.2013.04.027.
+
+
+```text
+WSN-Clustering/
+├── main.py
+├── config/
+│   ├── parameters.py          # E_elec, eps_fs, d0, R_S...
+│   └── scenarios.py           # WSN#1 (400×400) và WSN#2 (500×500)
+├── models/
+│   ├── node.py                # Lớp cơ sở
+│   ├── sensor_node.py         # COset/UnCOset, backup_set
+│   ├── gateway.py             # hop_count, next_hop, BackCH
+│   ├── base_station.py        # Singleton bất tử
+│   └── cluster.py             # CH + members + TDMA
+├── energy/
+│   └── radio_model.py         # E_TX(3.1), E_RX(3.2), E_DA
+├── algorithms/
+│   ├── bootstrapping.py       # Phần 4.1: HopPacket → HCount
+│   ├── clustering.py          # Phần 4.2: CHCost(4.13), BackupSet(4.9)
+│   └── routing.py             # Phần 4.3: Cost(4.15), loop-free
+├── fault_tolerance/
+│   ├── fault_model.py         # Weibull(β=3, γ=3200)
+│   └── recovery.py            # CH chết → HELP → tìm lại CH
+├── simulation/
+│   ├── network.py             # Triển khai ngẫu nhiên mạng
+│   ├── round_runner.py        # 1 vòng = Setup + Steady-State + Fault
+│   └── simulator.py           # Lặp N=200 vòng
+├── metrics/
+│   ├── collector.py           # Ghi số liệu mỗi vòng
+│   └── evaluator.py           # 6 chỉ số đánh giá
+├── visualization/
+│   ├── network_plot.py        # Topology, cluster, tuyến truyền
+│   └── metrics_plot.py        # So sánh DFCR vs LEACH/DEBR/MHRM
+├── results/
+│   ├── wsn1/
+│   └── wsn2/
+└── tests/
+    ├── test_energy_model.py
+    ├── test_clustering.py
+    ├── test_routing.py
+    └── test_fault_tolerance.py
+```
